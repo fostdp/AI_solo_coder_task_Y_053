@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>露水凝结与蒸发模拟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌿 露水凝结与蒸发模拟</h1>
+            <p>叶片表面微观结构热力学模拟系统</p>
+        </header>
+
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="simulationCanvas" width="800" height="600"></canvas>
+                <div class="status-bar">
+                    <span id="statusText">状态: 运行中</span>
+                    <span id="dropletCount">水滴数量: 0</span>
+                    <span id="avgSize">平均大小: 0μm</span>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-group">
+                    <h3>🌡️ 环境参数</h3>
+                    
+                    <div class="slider-control">
+                        <label>环境温度: <span id="tempValue">25</span>°C</label>
+                        <input type="range" id="temperature" min="-10" max="50" value="25" step="0.5">
+                    </div>
+
+                    <div class="slider-control">
+                        <label>相对湿度: <span id="humidityValue">60</span>%</label>
+                        <input type="range" id="humidity" min="0" max="100" value="60" step="1">
+                    </div>
+
+                    <div class="slider-control">
+                        <label>表面温度: <span id="surfaceTempValue">20</span>°C</label>
+                        <input type="range" id="surfaceTemp" min="-10" max="50" value="20" step="0.5">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>📊 热力学信息</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">露点温度:</span>
+                            <span id="dewPoint" class="value">--</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">临界露点:</span>
+                            <span id="criticalDewPoint" class="value">--</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">饱和蒸气压:</span>
+                            <span id="vaporPressure" class="value">--</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">表面张力:</span>
+                            <span id="surfaceTension" class="value">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>🎮 控制</h3>
+                    <div class="button-group">
+                        <button id="startBtn" class="btn primary">开始模拟</button>
+                        <button id="pauseBtn" class="btn secondary">暂停</button>
+                        <button id="resetBtn" class="btn danger">重置</button>
+                    </div>
+                    <div class="button-group">
+                        <button id="saveBtn" class="btn success">保存参数</button>
+                        <button id="screenshotBtn" class="btn info">保存截图</button>
+                        <button id="autoScreenshotBtn" class="btn secondary">自动截图: 关</button>
+                    </div>
+                    <div class="button-group">
+                        <button id="historyBtn" class="btn secondary">查看历史</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>⚙️ 模拟参数</h3>
+                    <div class="slider-control">
+                        <label>成核速率: <span id="nucleationValue">50</span>%</label>
+                        <input type="range" id="nucleationRate" min="0" max="100" value="50" step="5">
+                    </div>
+                    <div class="slider-control">
+                        <label>生长速率: <span id="growthValue">50</span>%</label>
+                        <input type="range" id="growthRate" min="0" max="100" value="50" step="5">
+                    </div>
+                    <div class="slider-control">
+                        <label>蒸发速率: <span id="evaporationValue">50</span>%</label>
+                        <input type="range" id="evaporationRate" min="0" max="100" value="50" step="5">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="historyModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📜 历史记录</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="historyList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="thermodynamics.js"></script>
+    <script src="simulation.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
